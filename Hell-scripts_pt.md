@@ -71,7 +71,7 @@ Assim como descrito no [design do comando hell](Bin Design_pt#variÁveis), pode-
 ```lua
 prefix = prefix or "/usr/local"
 ```
-Lembre-se também que qualquer variável definida pela linha de comando será to tipo _string_.
+Lembre-se também que qualquer variável definida pela linha de comando será do tipo _string_.
 
 
 A TABLE HELL

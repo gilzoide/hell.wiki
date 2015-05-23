@@ -109,13 +109,52 @@ build {
     multinput = true
 }
 -- é exatamente a mesma coisa que
-for _, arquivo in ipairs ({'um', 'dois', 'tres'}) do
+for _, arquivo in ipairs {'um', 'dois', 'tres'} do
     build {
         input = arquivo
     }
 end
 ```
 - __echo:__ diz o que será escrito ao executar _build_. Se esse campo não existir, será escrito o próprio comando executado. É ignorado se chamar o programa com a flag -v|--verbose.
+
+
+CHAMANDO SCRIPTS HELL
+---------------------
+Dentro de um script _hell_, pode-se chamar outro script _hell_. Para isso, use a função `addHellBuild`, ou seu apelido `feedHellFire`. Essa função recebe o nome do próximo script, e executa-o. É útil ao se ter no projeto uma organização em várias pastas. Exemplo:
+
+__hellfire__
+```lua
+-- Árvore do projeto:
+-- \- hellfire
+-- |- src/
+-- |  \- oi.c
+-- |  |- gente.c
+-- |  |- hellfire
+-- |
+-- |- include/
+-- |  \- foo.h
+-- |  |- debug.h
+-- |
+-- |- luascripts
+--    \- config.lua
+--    |- hellfire
+hell.outDir = 'build'
+feedHellFire ("src/hellfire")
+feedHellFire ("luascripts/hellfire")
+```
+__src/hellfire__
+```lua
+build {
+    input = {'oi.c', 'gente.c'},
+    includes = '../include' -- Builder 'c' usa includes: flag '-I../include'
+}
+```
+__luascripts/hellfire__
+```lua
+build {
+    input = 'config.lua'
+}
+```
 
 ---------------------
 [Ir pro começo](Home)

@@ -13,4 +13,4 @@ _Hell_ scripts are plain [Lua](http://www.lua.org/about.html) scripts. Thus, any
 
 THE BUILD FUNCTION
 ------------------
-The most important function in _hell_, which is half of the why this program has been born, is the _build_ function. It specifies a _build_.
+The most important function in _hell_, which is half of the why this program has been born, is the __build__ function. It specifies a _build_.

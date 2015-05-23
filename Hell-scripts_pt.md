@@ -14,3 +14,6 @@ Scripts _hell_ nada mais são que scripts [Lua](http://www.lua.org/portugues.htm
 A FUNÇÃO BUILD
 --------------
 A função mais importante no _hell_, de onde gira metade do porquê o programa foi criado, é a função __build__. Essa função especifica uma construção.
+
+---------------------
+[Ir pro começo](Home)

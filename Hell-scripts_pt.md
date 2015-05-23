@@ -62,7 +62,7 @@ O _hell_, ao executar uma chamada _build_, internamente extende o _Builder_ com 
     + e o campo de _T_ começa com o caractere '&', o novo campo é concatenado ao original (perdendo o '&'), separados por um espaço em branco
     + e o campo de _T_ não começa com os caracteres '!' nem '&', o novo campo substitui o original
 
-Note que o único jeito de substituir uma _string_ começada com '&' pela original é começá-la com '!&'.
+Note que o único jeito de substituir uma _string_ por outra começada com '&' é começá-la com '!&'.
 
 
 USANDO VARIÁVEIS DA LINHA DE COMANDO

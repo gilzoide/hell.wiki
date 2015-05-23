@@ -1,10 +1,11 @@
 Como usar o comando _hell_
 
-USO:
-----
-	hell [OPTIONS...] [TARGET] { build | clean | install | uninstall } [var=value]
-	
-Flags:
+USO
+---
+`hell [OPÇÕES...] [TARGET] { build | clean | install | uninstall } [var=valor]`
+
+
+OPÇÕES
 ------
 ```
 -f file|--file=file	-> especifica o arquivo a ser usado como script
@@ -33,44 +34,44 @@ Flags:
 ciente de que existem dependências cíclicas e não responsabilizo o criador do
 hell se meu pc pegar fogo"
 ```
-~oie~
 
-COMANDOS:
+
+COMANDOS
+--------
+ao chamar o hell sem as opções -VhH, ele espera um comando a ser executado. Os comandos
+esperados são um desses: __build__, __clean__, __install__, __uninstall__. Se nenhum comando
+for especificado, o padrão usado é _build_.
+
+- build: executa os comandos de _build_
+- clean: limpa todas as saídas de comandos _build_
+- install: executa os comandos de _install_
+- uninstall: limpa todas as saídas de comandos _install_
+
+
+TARGETS
+-------
+Ao chamar o _hell_ sem -VhH, ele espera uma _Target_ a ser construída.
+A _Target_ nada mais é que uma table que contém as builds.
+Pode-se chamar tables dentro de tables usando a própria notação do Lua: `table.outra_table`.
+
+Por padrão, _hell_ constrói todas as builds especificadas.
+
+Exemplos: `hell yeah clean`, `hell yeah.man`, `hell is.on.fire install`
+
+
+VARIÁVEIS
 ---------
-ao chamar o hell sem -VhH, ele espera um comando a ser executado. Os comandos
-esperados são um desses: build, clean, install, uninstall. Se nenhum comando
-for especificado, o padrão usado é 'build'.
+Ao chamar o comando `hell`, pode-se especificar definições de variáveis. A sintaxe é `var=valor`, que define que a variável "var" receberá o valor "valor".
 
-- build: executa os comandos de 'build'
-- clean: limpa todas as saídas de comandos 'build'
-- install: executa os comandos de 'install'
-- uninstall: limpa todas as saídas de comandos 'install'
+__Importante:__
+- valores definidos assim serão strings, mesmo "1", ou "true"
+- tais variáveis são variáveis de [ambiente](http://www.lua.org/manual/5.2/pt/manual.html#2.2), ou seja, tais valores modificados dentro de scripts recursivos chamados usando a flag _scope_ são perdidos na volta
 
+Exemplo: `hell build debug=1`, `hell install prefix=/usr/local`
 
 
-TARGETS:
---------
-ao chamar o hell sem -VhH, ele espera uma Target a ser construída.
-A target nada mais é que uma table que contém as builds. Por padrão, a table
-chamada é a própria \_G, a table global do Lua, ou seja, as builds que estão
-"de fora".
-	Nah, padrão pra quê? Não especificou, constrói tudo!
-Pode-se chamar tables dentro de tables usando a própria notação do
-Lua, 'table.outra\_table'.
-	Chamar tables dentro de tables é um tanto quanto inútil, e mais difícil de
-	implementar. Ideia abandonada!
-		Ou não, já implementei, enóis xP
+SCRIPTS
+-------
+Por padrão, _hell_ procura por arquivos de script _hell_: 'hellfire' e 'hellbuild', nessa ordem.
 
-`hell yeah clean`, `hell yeah.man`, `hell is.on.fire install`
-
-
-
-SCRIPTS:
---------
-por padrão, hell procura por arquivos de script do hell. Poderia ter os
-chamado de 'hellfile' (estilo o makefile), mas soletrei errado e acabou virando
-'hellfire' (literalmente "fogo do inferno"), e fiquei com preguiça de
-mudar (ou será que a zoeira foi mais forte? xP). Pros que não curtem a ideia,
-pode-se usar o 'hellbuild', que é mais pacífico.
-
-Qualquer nome de script pode ser especificado com a flag -f|--file
+Porém qualquer nome de script pode ser especificado usando a opção -f|--file.

@@ -16,3 +16,6 @@ Cola nas outras páginas da Wiki que é sucesso xD
 
 Qualquer funcionalidade não documentada deve ser feita em breve, ou então não existe.
 Qualquer dúvida, entre em contato com os desenvolvedores.
+
+---------------------
+[Ir pro começo](Home)

@@ -2,7 +2,7 @@ __Por que "hell"?__
 
 Porque sim, VWAHAHAHAHA. Brinks =P
 
-Na verdade, originalmente o _hell_ seria implementado usando HaskELl e Lua, daí o nome. Depois de um tempo foi escolhido refatorar a engine pra C++11, mas o nome era legal e ficou.
+Na verdade, originalmente o _hell_ era implementado usando HaskELl e Lua, daí o nome. Depois de um tempo foi escolhido reescrever a engine pra C++11, mas o nome era legal e ficou.
 
 
 __Por que "hellfire"?__

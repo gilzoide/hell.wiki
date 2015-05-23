@@ -16,7 +16,7 @@ A FUNÇÃO BUILD
 A função mais importante do _hell_, de onde gira metade do porquê o programa foi criado, é a função __build__ (verbo "construir"). Essa função especifica uma construção (chamada _build_, agora como substantivo) a ser processada.
 
 A função _build_ espera um argumento: uma table do Lua com os campos necessários.
-A table deve conter, no mínimo, um _input_ (arquivo de entrada). 
+A table deve conter, no mínimo, um _input_ (arquivo de entrada).
 Como a função espera só uma table como argumento, pode-se usar a facilidade do Lua de chamar a função sem usar os parênteses.
 
 Exemplo:
@@ -28,7 +28,7 @@ build {
 
 A função _build_ usa [Builders](Builder_pt) para construir as entradas, que são fórmulas para construir os mais diversos tipos de coisas! A função _build_ deduz o _Builder_ a partir da extensão do arquivo (usando um _Builder_ de mesmo nome). Por exemplo:
 ```lua
--- construindo um programa em linguagem C. Usa o _Builder_ 'c'
+-- construindo um programa em linguagem C. Usa o Builder 'c'
 build {
     input = "oi_mundão.c"
 }
@@ -67,23 +67,55 @@ Note que o único jeito de substituir uma _string_ começada com '&' pela origin
 
 USANDO VARIÁVEIS DA LINHA DE COMANDO
 ------------------------------------
-Assim como descrito no [design do comando hell](Bin Design_pt), pode-se definir variáveis através da chamada ao comando `hell`. Lembre-se que se a variável não for definida pela linha de comando, ela tem o valor `nil`. Valores padrão para a variável podem ser definidas usando `or` no Lua:
+Assim como descrito no [design do comando hell](Bin-Design_pt), pode-se definir variáveis através da chamada ao comando `hell`. Lembre-se que se a variável não for definida pela linha de comando, ela tem o valor `nil`. Valores padrão para a variável podem ser definidas usando `or` no Lua:
 ```lua
 prefix = prefix or "/usr/local"
 ```
+Lembre-se também que qualquer variável definida pela linha de comando será to tipo _string_.
+
+
+A TABLE HELL
+------------
+Existe uma table do Lua especial definida, a table __hell__. Ela contém os seguintes campos:
+- __outDir:__ caminho base para saídas. Se especificada, toda saída recebe como prefixo o diretório _outDir_
+- __help:__ _string_ de ajuda específico do script. É mostrado quando chamado o programa com a flag -h|--help
+- __os:__ table com informações sobre o sistema operacional:
+    + __name:__ nome do sistema operacional.
+    + __exe_ext:__ extensão de arquivos executáveis
+    + __obj_ext:__ extensão de arquivos objeto
+    + __shared_ext:__ extensão de bibliotecas compartilhadas
+    + __dir_sep:__ caractere separador de diretório
+- __utils:__ table com várias funções que podem ser úteis. Ver [hellutils](Hellutils_pt)
+
 
 CAMPOS PADRÃO
 -------------
 Há campos padrão, que qualquer _build_ pode ter, e que não dependem do _Builder_. São eles:
-- outDir: diretório (pasta) de saída (para diretório de saída para todas as _builds_, use o campo `hell.outDir`)
-- keepDirStructure: mantém a exata estrutura do diretório atual em relação ao script da raiz, por exemplo
+- __outDir:__ diretório de saída. Sobrepõe o _hell.outDir_
+- __keepDirStructure:__ mantém a exata estrutura do diretório atual em relação ao script da raiz, por exemplo:
 ```lua
--- estando na pasta "src/"
+-- define a pasta base de saída, que é criada se não existir
+hell.outDir = "build"
+-- estando no script "src/hellfire", essa build copiará o arquivo "teste" para a pasta "build/src"
 build {
-
+    input = "teste",
+    keepDirStructure = true
 }
 ```
-- multinput: roda uma _build_ para cada um dos arquivos de entrada especificados, ao invés de rodar uma _build_ só com todos os arquivos de entrada
+- __multinput:__ roda uma _build_ para cada um dos arquivos de entrada especificados, ao invés de rodar uma _build_ só com todos os arquivos de entrada
+```lua
+build {
+    input = {'um', 'dois', 'tres'},
+    multinput = true
+}
+-- é exatamente a mesma coisa que
+for _, arquivo in ipairs ({'um', 'dois', 'tres'}) do
+    build {
+        input = arquivo
+    }
+end
+```
+- __echo:__ diz o que será escrito ao executar _build_. Se esse campo não existir, será escrito o próprio comando executado. É ignorado se chamar o programa com a flag -v|--verbose.
 
 ---------------------
 [Ir pro começo](Home)

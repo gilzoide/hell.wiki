@@ -3,7 +3,7 @@ How to write _hell_ scripts
 
 NAMES
 -----
-By default, _hell_ scripts names are "hellfire" or "hellbuild". But any name may be used (even "nameless script.no_extention", although it's not encouraged).
+By default, _hell_ scripts names are "hellfire" or "hellbuild", but any name may be used (even "nameless script.no_extention", although it's not encouraged).
 
 
 LUA

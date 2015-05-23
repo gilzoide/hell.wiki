@@ -76,3 +76,6 @@ SCRIPTS
 Por padrão, _hell_ procura por arquivos de script _hell_: 'hellfire' e 'hellbuild', nessa ordem.
 
 Porém qualquer nome de script pode ser especificado usando a opção -f|--file.
+
+---------------------
+[Ir pro começo](Home)

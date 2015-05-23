@@ -15,7 +15,7 @@ __How to \*insert your functionality here\*?__
 Check out the other Wiki pages xD
 
 Any functionality not documented might be done soon, or it doesn't exist.
-Any more questions, contact the developers.
+Any other questions, contact the developers.
 
 ---------------
 [Go home](Home)

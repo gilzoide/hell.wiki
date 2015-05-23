@@ -29,7 +29,7 @@ OPÇÕES
 
 -t|--timer		-> mostra tempo de execução da build
 
--d|--dependency-tree	-> mostra árvore de dependências pra target especificada
+-d|--dependency-tree	-> mostra árvore de dependências pra target especificada (ainda não implementado)
 
 -c|--ignore-cyclic-dependencies	-> assina um contrato que diz "estou
 ciente de que existem dependências cíclicas e não responsabilizo o criador do
@@ -39,20 +39,20 @@ hell se meu pc pegar fogo"
 
 COMANDOS
 --------
-ao chamar o hell sem as opções -VhH, ele espera um comando a ser executado. Os comandos
+Ao chamar o _hell_ sem as opções -VhH, ele espera um comando a ser executado. Os comandos
 esperados são um desses: __build__, __clean__, __install__, __uninstall__. Se nenhum comando
 for especificado, o padrão usado é _build_.
 
-- build: executa os comandos de _build_
-- clean: limpa todas as saídas de comandos _build_
-- install: executa os comandos de _install_
-- uninstall: limpa todas as saídas de comandos _install_
+- build: executa as chamadas de _build_
+- clean: limpa todas as saídas das chamadas de _build_
+- install: executa as chamadas de _install_
+- uninstall: limpa todas as saídas das chamadas de _install_
 
 
 TARGETS
 -------
 Ao chamar o _hell_ sem -VhH, ele espera uma _Target_ a ser construída.
-A _Target_ nada mais é que uma table que contém as builds.
+A _Target_ nada mais é que uma table do Lua que contém as builds.
 Pode-se chamar tables dentro de tables usando a própria notação do Lua: `table.outra_table`.
 
 Por padrão, _hell_ constrói todas as builds especificadas.

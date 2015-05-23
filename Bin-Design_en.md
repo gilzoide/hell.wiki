@@ -70,6 +70,6 @@ Example: `hell build debug=1`, `hell install prefix=/usr/local`
 
 SCRIPTS
 -------
-By default, _hell_ looks for _hell_ script files: 'hellfire' e 'hellbuild', in this order.
+By default, _hell_ looks for _hell_ script files: 'hellfire' and 'hellbuild', in this order.
 
 Although any script name can be specified with the -f|--file option.

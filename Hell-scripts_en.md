@@ -80,10 +80,10 @@ There is a special Lua table defined, the __hell__ table. It contains the follow
 - __outDir:__ the base directory for outputs. If specified, any output is prefixed with _outDir_
 - __help:__ the script's help _string_. It's shown when calling the program with the -h|--help flag
 - __os:__ table with informations about the operating system:
-    + __name:__ operating system name
+    + __name:__ operating system's name
     + __exe_ext:__ executable file's extension
     + __obj_ext:__ object file's extension
-    + __shared_ext:__ shared libraries extension
+    + __shared_ext:__ shared libraries' extension
     + __dir_sep:__ directory separator char
 - __utils:__ table with lots of useful functions. See [hellutils](Hellutils_en)
 
@@ -108,6 +108,7 @@ build {
     input = {'one', 'two', 'three'},
     multinput = true
 }
+
 -- this does exactly the same as above
 for _, file in ipairs {'one', 'two', 'three'} do
     build {
@@ -118,9 +119,9 @@ end
 - __echo:__ _string_ with what will be echoed when executing the _build_. If `nil`, the command itself will the echoed. It's ignored when calling _hell_ with the -v|--verbose flag.
 
 
-CALLING SCRIPTS HELL
+CALLING HELL SCRIPTS
 --------------------
-In a _hell_ script, one can call another _hell_ script. In order to do that, use the `addHellBuild` function, or it's alias `feedHellFire`. This function receives the script name as argument, and executes it. It's useful when there are lots of directories in your project organization. For example:
+In a _hell_ script, one can call another _hell_ script. In order to do that, use the `addHellBuild` function, or it's alias `feedHellFire`. This function receives the script name as argument, and executes it. It's useful when there are lots of directories in your project. For example:
 
 __hellfire__
 ```lua
@@ -146,7 +147,8 @@ __src/hellfire__
 ```lua
 build {
     input = {'hello.c', 'there.c'},
-    includes = '../include' -- 'c' Builder uses the "includes" field: flag '-I../include'
+    -- 'c' Builder uses the "includes" field: flag '-I../include'
+    includes = '../include'
 }
 ```
 __luascripts/hellfire__

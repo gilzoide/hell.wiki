@@ -1,9 +1,9 @@
-Welcome to the hell wiki!
+__Welcome to the hell wiki!__
 
 Guides in English:
 - [The hell command](binDesign_en)
 
-Bem vindo à wiki do hell!
+__Bem vindo à wiki do hell!__
 
 Guias em Português Brasileiro:
 - [O comando hell](binDesign_pt)

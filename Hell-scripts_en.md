@@ -13,7 +13,148 @@ _Hell_ scripts are plain [Lua](http://www.lua.org/about.html) scripts. Thus, any
 
 THE BUILD FUNCTION
 ------------------
-The most important function in _hell_, which is half of the why this program has been born, is the __build__ function. It specifies a _build_.
+The most important function in _hell_, which is half of the why this program has been born, is the __build__ (verb) function. It specifies a _build_ (noun).
+
+The _build_ function expects one argument: a Lua table with the necessary fields.
+That table must have, at least, an _input_ field (the input file name).
+As the function expects only a table as argument, we can use Lua's syntatic sugar and don't write the parenthesis.
+
+Example:
+```lua
+build {
+    input = "hello.im_an_input"
+}
+```
+
+The _build_ function uses [Builders](Builder_en) to build the inputs, which are recipes to build any kind of stuff! The _build_ function deducts the _Builder_ from the input's extention (using a _Builder_ with the same name). For example:
+```lua
+-- building a program written in the C language. Uses the 'c' Builder
+build {
+    input = "hello_world.c"
+}
+```
+
+If _hell_ can't deduct the _Builder_, then the default 'copy' is used, which just copies the input files.
+
+One can specify what _Builder_ to be used in the 'builder' field of the table, or call the _build_ function implicitly from the _Builder_:
+```lua
+-- using the 'builder' field. In this case, just copy the input
+build {
+    input = "another.c",
+    builder = copy
+}
+
+-- now using the Builder. Does exactly the same as the example above
+copy {
+    input = "another.c"
+}
+```
+
+FIELDS
+------
+_Hell_, when executing a _build_ call, internally extends the _Builder_ with the fields from the table (gently called, in this explanation, _T_) passed as argument to the function. The rules are simple:
+
+- If _Builder_ has a field that _T_ doesn't, the original field is kept
+- If _T_ has a field that _Builder_ doesn't, the new field is added
+- If both _Builder_ and _T_ have a field with the same name, and both are from different types, the new field overrides the original
+- If both _Builder_ and _T_ have a field with the same name, and both are of the type _string_
+    + and the new field starts with the '!' char, the new field overrides the original (loosing the '!')
+    + and the new field starts with the '&' char, the new field is contatenated to the original (loosing the '&'), separated with a whitespace
+    + and the new field doesn't start with either '!' or '&', the new field overrides the original
+
+Note that the only way to override a _string_ with another one starting with a '&' is to start it with a '!&'
+
+
+USING COMMAND LINE VARIABLES
+----------------------------
+As described in [hell command's design](Bin Design_en#variables), one may define variables from the call to the `hell` command. Remember that if the variable isn't defined from the command line, it's value is `nil`. Default values can be defined with Lua's `or`:
+```lua
+prefix = prefix or "/usr/local"
+```
+Remember as well that any variable defined in the command line will be of type _string_.
+
+
+THE HELL TABLE
+--------------
+There is a special Lua table defined, the __hell__ table. It contains the following fields:
+- __outDir:__ the base directory for outputs. If specified, any output is prefixed with _outDir_
+- __help:__ the script's help _string_. It's shown when calling the program with the -h|--help flag
+- __os:__ table with informations about the operating system:
+    + __name:__ operating system name
+    + __exe_ext:__ executable file's extension
+    + __obj_ext:__ object file's extension
+    + __shared_ext:__ shared libraries extension
+    + __dir_sep:__ directory separator char
+- __utils:__ table with lots of useful functions. See [hellutils](Hellutils_en)
+
+
+DEFAULT FIELDS
+--------------
+There are some fields that any _build_ can have, that don't deppend on the _Builder_. They are:
+- __outDir:__ output directory. Overrides _hell.outDir_
+- __keepDirStructure:__ keeps the exact directory structure from the root script, for example:
+```lua
+-- define the base output dir, that is created if non existent
+hell.outDir = "build"
+-- if we are in the "src/hellfire" script, this build will copy the "test" file to the "build/src" directory
+build {
+    input = "test",
+    keepDirStructure = true
+}
+```
+- __multinput:__ runs one _build_ for each file specified in the input field, instead of only one _build_ with all the inputs
+```lua
+build {
+    input = {'one', 'two', 'three'},
+    multinput = true
+}
+-- this does exactly the same as above
+for _, file in ipairs {'one', 'two', 'three'} do
+    build {
+        input = file
+    }
+end
+```
+- __echo:__ _string_ with what will be echoed when executing the _build_. If `nil`, the command itself will the echoed. It's ignored when calling _hell_ with the -v|--verbose flag.
+
+
+CALLING SCRIPTS HELL
+--------------------
+In a _hell_ script, one can call another _hell_ script. In order to do that, use the `addHellBuild` function, or it's alias `feedHellFire`. This function receives the script name as argument, and executes it. It's useful when there are lots of directories in your project organization. For example:
+
+__hellfire__
+```lua
+-- Project tree:
+-- \- hellfire
+-- |- src/
+-- |  \- hello.c
+-- |  |- there.c
+-- |  |- hellfire
+-- |
+-- |- include/
+-- |  \- foo.h
+-- |  |- debug.h
+-- |
+-- |- luascripts
+--    \- config.lua
+--    |- hellfire
+hell.outDir = 'build'
+feedHellFire ("src/hellfire")
+feedHellFire ("luascripts/hellfire")
+```
+__src/hellfire__
+```lua
+build {
+    input = {'hello.c', 'there.c'},
+    includes = '../include' -- 'c' Builder uses the "includes" field: flag '-I../include'
+}
+```
+__luascripts/hellfire__
+```lua
+build {
+    input = 'config.lua'
+}
+```
 
 ---------------
 [Go home](Home)

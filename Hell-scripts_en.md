@@ -77,7 +77,7 @@ Remember as well that any variable defined in the command line will be of type _
 THE HELL TABLE
 --------------
 There is a special Lua table defined, the __hell__ table. It contains the following fields:
-- __outDir:__ the base directory for outputs. If specified, any output is prefixed with _outDir_
+- __outdir:__ the base directory for outputs. If specified, any output is prefixed with _outdir_
 - __help:__ the script's help _string_. It's shown when calling the program with the -h|--help flag
 - __os:__ table with informations about the operating system:
     + __name:__ operating system's name
@@ -91,11 +91,11 @@ There is a special Lua table defined, the __hell__ table. It contains the follow
 DEFAULT FIELDS
 --------------
 There are some fields that any _build_ can have, that don't deppend on the _Builder_. They are:
-- __outDir:__ output directory. Overrides _hell.outDir_
+- __outdir:__ output directory. Overrides _hell.outdir_
 - __keepDirStructure:__ keeps the exact directory structure from the root script, for example:
 ```lua
 -- define the base output dir, that is created if non existent
-hell.outDir = "build"
+hell.outdir = "build"
 -- if we are in the "src/hellfire" script, this build will copy the "test" file to the "build/src" directory
 build {
     input = "test",
@@ -139,7 +139,7 @@ __hellfire__
 -- |- luascripts
 --    \- config.lua
 --    |- hellfire
-hell.outDir = 'build'
+hell.outdir = 'build'
 feedHellFire ("src/hellfire")
 feedHellFire ("luascripts/hellfire")
 ```

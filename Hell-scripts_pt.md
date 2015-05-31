@@ -77,7 +77,7 @@ Lembre-se também que qualquer variável definida pela linha de comando será do
 A TABLE HELL
 ------------
 Existe uma table do Lua especial definida, a table __hell__. Ela contém os seguintes campos:
-- __outDir:__ caminho base para saídas. Se especificada, toda saída recebe como prefixo o diretório _outDir_
+- __outdir:__ caminho base para saídas. Se especificada, toda saída recebe como prefixo o diretório _outdir_
 - __help:__ _string_ de ajuda específico do script. É mostrado quando chamado o programa com a flag -h|--help
 - __os:__ table com informações sobre o sistema operacional:
     + __name:__ nome do sistema operacional.
@@ -91,11 +91,11 @@ Existe uma table do Lua especial definida, a table __hell__. Ela contém os segu
 CAMPOS PADRÃO
 -------------
 Há campos padrão, que qualquer _build_ pode ter, e que não dependem do _Builder_. São eles:
-- __outDir:__ diretório de saída. Sobrepõe o _hell.outDir_
+- __outdir:__ diretório de saída. Sobrepõe o _hell.outdir_
 - __keepDirStructure:__ mantém a exata estrutura do diretório atual em relação ao script da raiz, por exemplo:
 ```lua
 -- define a pasta base de saída, que é criada se não existir
-hell.outDir = "build"
+hell.outdir = "build"
 -- estando no script "src/hellfire", essa build copiará o arquivo "teste" para a pasta "build/src"
 build {
     input = "teste",
@@ -138,7 +138,7 @@ __hellfire__
 -- |- luascripts
 --    \- config.lua
 --    |- hellfire
-hell.outDir = 'build'
+hell.outdir = 'build'
 feedHellFire ("src/hellfire")
 feedHellFire ("luascripts/hellfire")
 ```

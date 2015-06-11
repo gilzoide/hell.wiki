@@ -11,27 +11,29 @@ OPTIONS
 ```
 -f file|--file=file	-> specify build script name
 
--j N|--jobs=N	-> allow N jobs at once
+-j N|--jobs=N		-> allow N jobs at once
 
 -s|--silent		-> suppress stdout output
 
--v|--verbose	-> print all the commands executed, surpassing the build's 'echo' field
+-v|--verbose		-> print all the commands executed, surpassing the build's 'echo' field
 
 -l|--list-targets	-> list all available targets
 
--V|--version	-> print program version
+-V|--version		-> print program version
 
 -h|--help		-> show script's custom help if it exists, or the default one
 
 -H|--help-options	-> give the options' help list
 
--n|--no-exec	-> don't execute commands, just print them
+-n|--no-exec		-> don't execute commands, just print them
 
 -t|--timer		-> show builds/installs' process time
 
 -d|--dependency-tree	-> show target's dependency tree (not implemented yet)
 
--c|--ignore-cyclic-dependencies	-> Ignores cyclic dependencies, signing the following contract:
+-c|--clean-outdir	-> when called as `hell clean`, remove _hell.outdir_ directly, instead of each output
+
+-C|--ignore-cyclic-dependencies	-> Ignores cyclic dependencies, signing the following contract:
 "I am aware that my build may have cyclic dependencies, and declare hell's developer innocent if my PC burns"
 ```
 

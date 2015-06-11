@@ -31,7 +31,7 @@ OPTIONS
 
 -d|--dependency-tree	-> show target's dependency tree (not implemented yet)
 
--c|--clean-outdir	-> when called as `hell clean`, remove _hell.outdir_ directly, instead of each output
+-c|--clean-outdir	-> when called as `hell clean`, remove hell.outdir directly, instead of each output
 
 -C|--ignore-cyclic-dependencies	-> Ignores cyclic dependencies, signing the following contract:
 "I am aware that my build may have cyclic dependencies, and declare hell's developer innocent if my PC burns"

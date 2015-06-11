@@ -31,7 +31,7 @@ OPÇÕES
 
 -d|--dependency-tree	-> mostra árvore de dependências pra target especificada (ainda não implementado)
 
--c|--clean-outdir	-> ao executar `hell clean`, remover simplesmente a pasta de saída (se essa existir)
+-c|--clean-outdir	-> ao executar `hell clean`, remover simplesmente a pasta hell.outdir (se essa existir)
 
 -C|--ignore-cyclic-dependencies	-> assina um contrato que diz "estou
 ciente de que existem dependências cíclicas e não responsabilizo o criador do

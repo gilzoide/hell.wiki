@@ -11,27 +11,29 @@ OPÇÕES
 ```
 -f file|--file=file	-> especifica o arquivo a ser usado como script
 
--j N|--jobs=N	-> especifica o número de 'jobs' a serem executados em paralelo
+-j N|--jobs=N		-> especifica o número de 'jobs' a serem executados em paralelo
 
 -s|--silent		-> não escreve na stdout
 
--v|--verbose	-> mais informações: mostra todos os comandos rodados, ignorando o campo 'echo'
+-v|--verbose		-> mais informações: mostra todos os comandos rodados, ignorando o campo 'echo'
 
 -l|--list-targets	-> lista quais as targets que existem no script
 
--V|--version	-> mostra versão do software. Deve ficar em '0.1.0' por bastante tempo xP
+-V|--version		-> mostra versão do software. Deve ficar em '0.1.0' por bastante tempo xP
 
 -h|--help		-> mostra ajuda, padrão ou não (assim como no scons, você pode sobrescrever mensagem de ajuda)
 
 -H|--help-options	-> mostra ajuda padrão de opções do hell
 
--n|--no-exec	-> não executa os comandos especificados, só os mostra
+-n|--no-exec		-> não executa os comandos especificados, só os mostra
 
 -t|--timer		-> mostra tempo de execução da build
 
 -d|--dependency-tree	-> mostra árvore de dependências pra target especificada (ainda não implementado)
 
--c|--ignore-cyclic-dependencies	-> assina um contrato que diz "estou
+-c|--clean-outdir	-> ao executar `hell clean`, remover simplesmente a pasta de saída (se essa existir)
+
+-C|--ignore-cyclic-dependencies	-> assina um contrato que diz "estou
 ciente de que existem dependências cíclicas e não responsabilizo o criador do
 hell se meu pc pegar fogo"
 ```

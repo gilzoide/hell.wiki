@@ -67,7 +67,7 @@ Note que o único jeito de substituir uma _string_ por outra começada com '&' �
 
 USANDO VARIÁVEIS DA LINHA DE COMANDO
 ------------------------------------
-Assim como descrito no [design do comando hell](Bin Design_pt#variÁveis), pode-se definir variáveis através da chamada ao comando `hell`. Lembre-se que se a variável não for definida pela linha de comando, ela tem o valor `nil`. Valores padrão para a variável podem ser definidas usando `or` no Lua:
+Assim como descrito no [chamando o comando hell](Bin_pt#variÁveis), pode-se definir variáveis através da chamada ao comando `hell`. Lembre-se que se a variável não for definida pela linha de comando, ela tem o valor `nil`. Valores padrão para a variável podem ser definidas usando `or` no Lua:
 ```lua
 prefix = prefix or "/usr/local"
 ```

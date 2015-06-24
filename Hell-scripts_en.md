@@ -67,7 +67,7 @@ Note that the only way to override a _string_ with another one starting with a '
 
 USING COMMAND LINE VARIABLES
 ----------------------------
-As described in [hell command's design](Bin Design_en#variables), one may define variables from the call to the `hell` command. Remember that if the variable isn't defined from the command line, it's value is `nil`. Default values can be defined with Lua's `or`:
+As described in [the hell command](Bin_en#variables), one may define variables from the call to the `hell` command. Remember that if the variable isn't defined from the command line, it's value is `nil`. Default values can be defined with Lua's `or`:
 ```lua
 prefix = prefix or "/usr/local"
 ```

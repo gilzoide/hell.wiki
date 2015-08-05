@@ -62,7 +62,7 @@ _Hell_, when executing a _build_ call, internally extends the _Builder_ with the
     + and the new field starts with the '&' char, the new field is contatenated to the original (loosing the '&'), separated with a whitespace
     + and the new field doesn't start with either '!' or '&', the new field overrides the original
 
-Note that the only way to override a _string_ with another one starting with a '&' is to start it with a '!&'
+Note that the only way to override a _string_ with another one starting with a '&' is to start it with a '!&'.
 
 
 USING COMMAND LINE VARIABLES
@@ -85,7 +85,7 @@ There is a special Lua table defined, the __hell__ table. It contains the follow
     + __obj_ext:__ object file's extension
     + __shared_ext:__ shared libraries' extension
     + __dir_sep:__ directory separator char
-- __utils:__ table with lots of useful functions. See [hellutils](Hellutils_en)
+- __utils:__ table with lots of useful functions. See [hellutils](Hellutils_en).
 
 
 DEFAULT FIELDS
@@ -96,7 +96,8 @@ There are some fields that any _build_ can have, that don't deppend on the _Buil
 ```lua
 -- define the base output dir, that is created if non existent
 hell.outdir = "build"
--- if we are in the "src/hellfire" script, this build will copy the "test" file to the "build/src" directory
+-- if we are in the "src/hellfire" script, this build
+-- will copy the "test" file to the "build/src" directory
 build {
     input = "test",
     keepDirStructure = true
@@ -121,7 +122,7 @@ end
 
 CALLING HELL SCRIPTS
 --------------------
-In a _hell_ script, one can call another _hell_ script. In order to do that, use the `addHellBuild` function, or it's alias `feedHellFire`. This function receives the script name as argument, and executes it. It's useful when there are lots of directories in your project. For example:
+In a _hell_ script, one can call another _hell_ script. In order to do that, use the `addHellBuild` function, or it's alias `feedHellFire`. This function receives the script name as argument, executes it, and return the script's return value, if any. It's useful when there are lots of directories in your project. For example:
 
 __hellfire__
 ```lua

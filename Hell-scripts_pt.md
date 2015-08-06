@@ -171,7 +171,7 @@ meuOiMundao = build {
 install (meuOiMundao, '/usr/bin', '755')
 ```
 
-Para permitir que o usuário instale o produto onde bem decidir, o diretório de destino é prefixado com o valor da variável global `prefix', se ela existir e se o valor dado já não o possuir. Para escolher facilmente o diretório base para instalação, basta chamar o comando _hell_ utilizando a [atribuição de variáveis](Bin_pt#variÁveis).
+Para permitir que o usuário instale o produto onde bem decidir, o diretório de destino é prefixado com o valor da variável global `prefix`, se ela existir e se o valor dado já não o possuir. Para escolher facilmente o diretório base para instalação, basta chamar o comando _hell_ utilizando a [atribuição de variáveis](Bin_pt#variÁveis).
 
 ```lua
 -- constrói o programa "oiMundinho" a partir do arquivo fonte

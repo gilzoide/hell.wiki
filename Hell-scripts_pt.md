@@ -81,6 +81,7 @@ Existe uma table do Lua especial definida, a table __hell__. Ela contém os segu
 - __help:__ _string_ de ajuda específico do script. É mostrado quando chamado o programa com a flag -h|--help
 - __os:__ table com informações sobre o sistema operacional:
     + __name:__ nome do sistema operacional.
+    + __prefix__: diretório base padrão para instalação
     + __exe_ext:__ extensão de arquivos executáveis
     + __obj_ext:__ extensão de arquivos objeto
     + __shared_ext:__ extensão de bibliotecas compartilhadas

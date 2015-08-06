@@ -67,7 +67,7 @@ Note que o único jeito de substituir uma _string_ por outra começada com '&' �
 
 USANDO VARIÁVEIS DA LINHA DE COMANDO
 ------------------------------------
-Assim como descrito no [chamando o comando hell](Bin_pt#variÁveis), pode-se definir variáveis através da chamada ao comando `hell`. Lembre-se que se a variável não for definida pela linha de comando, ela tem o valor `nil`. Valores padrão para a variável podem ser definidas usando `or` no Lua:
+Assim como descrito em [chamando o comando hell](Bin_pt#variÁveis), pode-se definir variáveis através da chamada ao comando `hell`. Lembre-se que se a variável não for definida pela linha de comando, ela tem o valor `nil`. Valores padrão para a variável podem ser definidas usando `or` no Lua:
 ```lua
 prefix = prefix or "/usr/local"
 ```
@@ -85,7 +85,7 @@ Existe uma table do Lua especial definida, a table __hell__. Ela contém os segu
     + __obj_ext:__ extensão de arquivos objeto
     + __shared_ext:__ extensão de bibliotecas compartilhadas
     + __dir_sep:__ caractere separador de diretório
-- __utils:__ table com várias funções que podem ser úteis. Ver [hellutils](Hellutils_pt)
+- __utils:__ table com várias funções que podem ser úteis. Ver [hellutils](Hellutils_pt).
 
 
 CAMPOS PADRÃO
@@ -96,7 +96,8 @@ Há campos padrão, que qualquer _build_ pode ter, e que não dependem do _Build
 ```lua
 -- define a pasta base de saída, que é criada se não existir
 hell.outdir = "build"
--- estando no script "src/hellfire", essa build copiará o arquivo "teste" para a pasta "build/src"
+-- estando no script "src/hellfire", essa build
+-- copiará o arquivo "teste" para a pasta "build/src"
 build {
     input = "teste",
     keepDirStructure = true
@@ -120,7 +121,7 @@ end
 
 CHAMANDO SCRIPTS HELL
 ---------------------
-Dentro de um script _hell_, pode-se chamar outro script _hell_. Para isso, use a função `addHellBuild`, ou seu apelido `feedHellFire`. Essa função recebe o nome do próximo script, e executa-o. É útil ao se ter no projeto uma organização em várias pastas. Exemplo:
+Dentro de um script _hell_, pode-se chamar outro script _hell_. Para isso, use a função `addHellBuild`, ou seu apelido `feedHellFire`. Essa função recebe o nome do próximo script, executa-o, e retorna o valor de retorno do script, se existir. É útil ao se ter no projeto uma organização em várias pastas. Exemplo:
 
 __hellfire__
 ```lua
@@ -155,6 +156,24 @@ build {
     input = 'config.lua'
 }
 ```
+
+
+A FUNÇÃO INSTALL
+----------------
+Muitas das vezes, se quer instalar o produto construído por um _build system_. Para isso, _hell_ possui uma função especializada, a função __install__. Essa função recebe uma [_build_](Hell scripts_pt#a-funÇÃo-build) a ter seu produto instalado, o diretório de destino da instalação, e, opcionalmente, as opções de permissão (só faz sentido em sistemas Unix, são completamente ignoradas no Windows).
+
+```lua
+meuOiMundao = build {
+    input = 'oiMundao.c'
+}
+-- instala o programa "oiMundao", resultado da build acima, na
+-- pasta "/usr/bin", com permissão '755' (que, aliás, é o valor padrão)
+install (meuOiMundao, '/usr/bin', '755')
+```
+
+O diretório de destino é prefixado com o valor da variável "prefix", se ela existir e se o valor dado já não o possuir.
+
+
 
 ---------------------
 [Ir pro começo](Home)

@@ -157,12 +157,12 @@ build {
 }
 ```
 
-
 A FUNÇÃO INSTALL
 ----------------
-Muitas das vezes, se quer instalar o produto construído por um _build system_. Para isso, _hell_ possui uma função especializada, a função __install__. Essa função recebe uma [_build_](Hell scripts_pt#a-funÇÃo-build) a ter seu produto instalado, o diretório de destino da instalação, e, opcionalmente, as opções de permissão (só faz sentido em sistemas Unix, são completamente ignoradas no Windows).
+Muitas das vezes, se quer instalar o produto construído por um _build system_. Para isso, _hell_ possui uma função especializada: a função __install__. Essa função recebe uma [_build_](Hell scripts_pt#a-funÇÃo-build) a ter seu produto instalado, o diretório de destino da instalação, e, opcionalmente, as opções de permissão (só faz sentido em sistemas Unix, são completamente ignoradas no Windows).
 
 ```lua
+-- constrói o programa "oiMundao" a partir do arquivo fonte
 meuOiMundao = build {
     input = 'oiMundao.c'
 }
@@ -171,7 +171,23 @@ meuOiMundao = build {
 install (meuOiMundao, '/usr/bin', '755')
 ```
 
-O diretório de destino é prefixado com o valor da variável "prefix", se ela existir e se o valor dado já não o possuir.
+Para permitir que o usuário instale o produto onde bem decidir, o diretório de destino é prefixado com o valor da variável global `prefix', se ela existir e se o valor dado já não o possuir. Para escolher facilmente o diretório base para instalação, basta chamar o comando _hell_ utilizando a [atribuição de variáveis](Bin_pt#variÁveis).
+
+```lua
+-- constrói o programa "oiMundinho" a partir do arquivo fonte
+meuOiMundinho = build {
+    input = 'oiMundinho.c'
+}
+-- instala o programa "oiMundinho", resultado da build acima, na
+-- pasta "prefix/bin", com permissão '755' (que é o valor padrão)
+install (meuOiMundinho, 'bin')
+-- se chamarmos o hell especificando o prefixo: `hell prefix=/usr/local`,
+-- o programa será instalado no diretório "/usr/local/bin"
+-- 
+-- caso contrário, `prefix' usado é o valor padrão:
+--   - "/usr" em sistemas Unix
+--   - %APPDATA% no Windows (será mudado)
+```
 
 
 

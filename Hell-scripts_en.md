@@ -159,5 +159,38 @@ build {
 }
 ```
 
+
+THE INSTALL FUNCTION
+--------------------
+Most of the time, one might want to install what was just built by the _build system_. _Hell_'s got a special function for that: the __install__ function. This function receives as parameter a [_build_](Hell-scripts_en#the-build-function), which product will be installed, a target directory, and, optionally, file permission options (only matters on Unix systems, Windows ignores them utterly).
+
+```lua
+-- builds "myHelloWorld" from source code
+myHelloWorld = build {
+    input = 'helloWorld.c'
+}
+-- installs "myHelloWorld", result of the above build, at the "/usr/bin"
+-- directory, with '755' as permissions (which, btw, is the default)
+install (myHelloWorld, '/usr/bin', '755')
+```
+
+To make it possible for the user to choose where to install the build's product, target directory is lazy prefixed (get prefixed only if value isn't already) with the value from the `prefix` variable, if it exists. To choose the base directory for installation, simply call _hell_ using [command line variables](Bin_en#variables).
+
+```lua
+-- builds "myHelloWorld" from source code
+myHelloWorld = build {
+    input = 'helloWorld.c'
+}
+-- installs "myHelloWorld", result of the above build, at the "prefix/bin"
+-- directory, with '755' as permissions (which is the default)
+install (myHelloWorld, 'bin')
+-- if we call hell specifying the prefix: `hell prefix=/usr/local`,
+-- the program will be install at the "/usr/local/bin" dir
+-- 
+-- otherwise, `prefix' used is the default value:
+--   - "/usr" on Unix systems
+--   - %APPDATA% on Windows (might change)
+```
+
 ---------------
 [Go home](Home)

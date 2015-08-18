@@ -81,7 +81,8 @@ There is a special Lua table defined, the __hell__ table. It contains the follow
 - __help:__ the script's help _string_. It's shown when calling the program with the -h|--help flag
 - __os:__ table with informations about the operating system:
     + __name:__ operating system's name
-    + __prefix__: default base directory for installs
+    + __arch:__ processor architecture name ('x86', 'x86_64', 'ia64', 'ppc', 'arm', 'arm64', 'mips', 'unknown')
+    + __prefix:__ default base directory for installs
     + __exe_ext:__ executable file's extension
     + __obj_ext:__ object file's extension
     + __shared_ext:__ shared libraries' extension

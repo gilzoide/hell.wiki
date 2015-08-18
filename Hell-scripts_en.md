@@ -194,5 +194,22 @@ install (myHelloWorld, 'bin')
 --   - %APPDATA% on Windows (might change)
 ```
 
+If there are various _Builds_ to be installed in the same directory, one may pass a _table_ with all of them to the _install_ function.
+
+```lua
+-- build all .c files
+foo = build {
+    input = 'foo.c'
+}
+bar = build {
+    input = 'bar.c'
+}
+baz = build {
+    input = 'baz.c'
+}
+-- and install them all in the same directory (in this case, $prefix/bin)
+install ({foo, bar, baz}, 'bin')
+```
+
 ---------------
 [Go home](Home)

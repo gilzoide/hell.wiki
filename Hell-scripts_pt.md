@@ -191,7 +191,7 @@ install (meuOiMundinho, 'bin')
 --   - %APPDATA% no Windows (será mudado)
 ```
 
-Se há várias _Builds_ hão de ser instaladas no mesmo diretório, pode se passar uma _table_ contendo todas elas para a função _install_.
+Se várias _Builds_ hão de ser instaladas no mesmo diretório, pode se passar uma _table_ contendo todas elas para a função _install_.
 
 ```lua
 -- constrói os arquivos .c

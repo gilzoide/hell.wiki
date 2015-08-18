@@ -191,6 +191,22 @@ install (meuOiMundinho, 'bin')
 --   - %APPDATA% no Windows (será mudado)
 ```
 
+Se há várias _Builds_ hão de ser instaladas no mesmo diretório, pode se passar uma _table_ contendo todas elas para a função _install_.
+
+```lua
+-- constrói os arquivos .c
+foo = build {
+    input = 'foo.c'
+}
+bar = build {
+    input = 'bar.c'
+}
+baz = build {
+    input = 'baz.c'
+}
+-- e instala todos na mesma pasta (nesse caso, $prefix/bin)
+install ({foo, bar, baz}, 'bin')
+```
 
 
 ---------------------

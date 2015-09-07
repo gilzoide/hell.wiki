@@ -187,7 +187,7 @@ gcc -o target/main.o target/main.c  -Wall -c
 gcc -o target/main target/main.o  -Wall 
 ```
 
-É possível também listar as _targets_ existentes, usando `hell -l`:
+É possível também listar as _targets_ existentes usando `hell -l`:
 
 ```
 $ hell -l

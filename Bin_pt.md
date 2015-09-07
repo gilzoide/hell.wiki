@@ -9,7 +9,7 @@ USO
 OPÇÕES
 ------
 ```
--f file|--file=file	-> especifica o arquivo a ser usado como script
+-f ARQUIVO|--file=ARQUIVO	-> especifica o arquivo a ser usado como script
 
 -j N|--jobs=N		-> especifica o número de 'jobs' a serem executados em paralelo
 
@@ -24,6 +24,8 @@ OPÇÕES
 -h|--help		-> mostra ajuda, padrão ou não (assim como no scons, você pode sobrescrever mensagem de ajuda)
 
 -H|--help-options	-> mostra ajuda padrão de opções do hell
+
+-hb BUILDER|--help-builder=BUILDER      -> mostra ajuda do Builder
 
 -n|--no-exec		-> não executa os comandos especificados, só os mostra
 

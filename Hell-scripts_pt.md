@@ -159,6 +159,45 @@ build {
 }
 ```
 
+TARGETS
+-------
+__Targets__ (__alvos__) servem para quando se quer espeficar quais _builds_ devem ser executadas ao chamar _hell_. Para isso, basta usar a função __target__:
+
+```lua
+-- executável, escrito em C
+exe = build {
+    input = 'main.c'
+}
+-- biblioteca, também escrita em C
+c.shared {
+    input = 'lib.c'
+}
+-- cria a target "executavel", que constrói somente o executável
+target ('executavel', exe)
+```
+
+Assim, ao chamar `hell executavel`, somente a _build_ do executável será chamada:
+
+```
+$ hell executavel
+hell: reading build script(s)
+hell: all set, let's see what we got
+
+gcc -o target/main.o target/main.c  -Wall -c   
+gcc -o target/main target/main.o  -Wall 
+```
+
+É possível também listar as _targets_ existentes, usando `hell -l`:
+
+```
+$ hell -l
+hell: reading build script(s)
+hell: all set, let's see what we got
+
+hell: Listing available targets:
+executavel
+```
+
 A FUNÇÃO INSTALL
 ----------------
 Muitas das vezes, se quer instalar o produto construído por um _build system_. Para isso, _hell_ possui uma função especializada: a função __install__. Essa função recebe uma [_build_](Hell scripts_pt#a-funÇÃo-build) a ter seu produto instalado, o diretório de destino da instalação, e, opcionalmente, as opções de permissão (só faz sentido em sistemas Unix, são completamente ignoradas no Windows).

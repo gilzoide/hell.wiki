@@ -161,6 +161,45 @@ build {
 }
 ```
 
+TARGETS
+-------
+__Targets__ are useful when we want to specify which _builds_ should be executed when calling _hell_. This is acomplished by using the __target__ function:
+
+```lua
+-- executable, written in C
+exe = build {
+    input = 'main.c'
+}
+-- shared library, also written in C
+c.shared {
+    input = 'lib.c'
+}
+-- creates the "executable" target, which only builds the executable
+target ('executable', exe)
+```
+
+Thus, when calling `hell executable`, only the executable's _build_ will be called:
+
+```
+$ hell executable
+hell: reading build script(s)
+hell: all set, let's see what we got
+
+gcc -o target/main.o target/main.c  -Wall -c   
+gcc -o target/main target/main.o  -Wall 
+```
+
+It's also possible to list the existent targets using `hell -l`:
+
+```
+$ hell -l
+hell: reading build script(s)
+hell: all set, let's see what we got
+
+hell: Listing available targets:
+executable
+```
+
 
 THE INSTALL FUNCTION
 --------------------

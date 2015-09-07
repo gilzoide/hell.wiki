@@ -9,7 +9,7 @@ USAGE
 OPTIONS
 -------
 ```
--f file|--file=file	-> specify build script name
+-f FILE|--file=FILE	-> specify build script name
 
 -j N|--jobs=N		-> allow N jobs at once
 
@@ -24,6 +24,8 @@ OPTIONS
 -h|--help		-> show script's custom help if it exists, or the default one
 
 -H|--help-options	-> give the options' help list
+
+-hb BUILDER|--help-builder=BUILDER      -> Show Builder's hellp
 
 -n|--no-exec		-> don't execute commands, just print them
 

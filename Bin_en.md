@@ -52,13 +52,12 @@ When calling _hell_ without the -VhH options, it expects a command to execute. T
 
 TARGETS
 -------
-When calling _hell_ without the -VhH options, it expects a _Target_ for processing.
-A _Target_ is just a regular Lua table that holds the builds.
-One can use tables inside tables, using Lua's notation: `table.another_table`.
+When calling _hell_ without the -VhH options, it may receive a _Target_ for processing.
+A _Target_ is just a regular Lua table that holds the builds to be executed, specified by the [target](Hell-scripts_en#targets) function.
 
-By default, _hell_ builds all the _build_ calls.
+If no _target_ is specified, _hell_ builds all the _build_ calls it finds.
 
-Examples: `hell yeah clean`, `hell yeah.man`, `hell is.on.fire install`
+Examples: `hell yeah clean`, `hell yeah_man`, `hell is_on_fire install`
 
 
 VARIABLES

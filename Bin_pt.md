@@ -55,13 +55,12 @@ for especificado, o padrão usado é _build_.
 
 TARGETS
 -------
-Ao chamar o _hell_ sem -VhH, ele espera uma _Target_ a ser construída.
-A _Target_ nada mais é que uma table do Lua que contém as builds.
-Pode-se chamar tables dentro de tables usando a própria notação do Lua: `table.outra_table`.
+Ao chamar o _hell_ sem -VhH, ele pode receber uma _Target_ a ser construída.
+A _Target_ nada mais é que uma table do Lua que contém as builds a serem executadas, especificadas pela função [target](Hell-scripts_pt#targets).
 
-Por padrão, _hell_ constrói todas as builds especificadas.
+Se nenhuma _target_ é especificada, _hell_ constrói todas as builds que encontrar.
 
-Exemplos: `hell yeah clean`, `hell yeah.man`, `hell is.on.fire install`
+Exemplos: `hell yeah clean`, `hell yeah_man`, `hell is_on_fire install`
 
 
 VARIÁVEIS

@@ -200,6 +200,8 @@ hell: Listing available targets:
 executable
 ```
 
+By default, every _build_ is run when not specifying the _target_. If you want a target to be run only when explicitly called, use the __exclusiveTarget__ function instead.
+
 
 THE INSTALL FUNCTION
 --------------------

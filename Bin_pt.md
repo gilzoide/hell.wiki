@@ -35,6 +35,8 @@ OPÇÕES
 
 -c|--clean-outdir	-> ao executar `hell clean`, remover simplesmente a pasta hell.outdir (se essa existir)
 
+-g, --debug             -> imprime toda a pilha de chamada quando asserção falhar
+
 -C|--ignore-cyclic-dependencies	-> assina um contrato que diz "estou
 ciente de que existem dependências cíclicas e não responsabilizo o criador do
 hell se meu pc pegar fogo"

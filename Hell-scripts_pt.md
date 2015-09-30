@@ -198,6 +198,9 @@ hell: Listing available targets:
 executavel
 ```
 
+Por padrão, todas _builds_ são executadas quando nenhuma _target_ é especificada. Se quiser que uma _target_ seja executada só quando explicitamente chamada, use a função __exclusiveTarget__.
+
+
 A FUNÇÃO INSTALL
 ----------------
 Muitas das vezes, se quer instalar o produto construído por um _build system_. Para isso, _hell_ possui uma função especializada: a função __install__. Essa função recebe uma [_build_](Hell scripts_pt#a-funÇÃo-build) a ter seu produto instalado, o diretório de destino da instalação, e, opcionalmente, as opções de permissão (só faz sentido em sistemas Unix, são completamente ignoradas no Windows).

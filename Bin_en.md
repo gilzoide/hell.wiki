@@ -9,36 +9,38 @@ USAGE
 OPTIONS
 -------
 ```
--f FILE|--file=FILE	-> specify build script name
+-f FILE|--file=FILE   -> specify build script name
 
--j N|--jobs=N		-> allow N jobs at once
+-j N|--jobs=N         -> allow N jobs at once
 
--s|--silent		-> suppress stdout output
+-s|--silent           -> suppress stdout output
 
--v|--verbose		-> print all the commands executed, surpassing the build's 'echo' field
+-v|--verbose          -> print all the commands executed, surpassing the build's 'echo' field
 
--l|--list-targets	-> list all available targets
+-l|--list-targets     -> list all available targets
 
--V|--version		-> print program version
+-V|--version          -> print program version
 
--h|--help		-> show script's custom help if it exists, or the default one
+-h|--help             -> show script's custom help if it exists, or the default one
 
--H|--help-options	-> give the options' help list
+-H|--help-options     -> give the options' help list
 
--hb BUILDER|--help-builder=BUILDER      -> Show Builder's hellp
+-hb BUILDER|--help-builder=BUILDER -> Show Builder's hellp
 
--n|--no-exec		-> don't execute commands, just print them
+-n|--no-exec          -> don't execute commands, just print them
 
--t|--timer		-> show builds/installs' process time
+-t|--timer            -> show builds/installs' process time
 
--d|--dependency-tree	-> show target's dependency tree (not implemented yet)
+-d|--dependency-tree  -> show target's dependency tree (not implemented yet)
 
--c|--clean-outdir	-> when called as `hell clean`, remove hell.outdir directly, instead of each output
+-c|--clean-outdir     -> when called as `hell clean`, remove hell.outdir directly, instead of each output
 
--g, --debug             -> print entire stack traceback on failed asserts
+-g, --debug           -> print entire stack traceback on failed asserts
 
 -C|--ignore-cyclic-dependencies	-> Ignores cyclic dependencies, signing the following contract:
 "I am aware that my build may have cyclic dependencies, and declare hell's developer innocent if my PC burns"
+
+--                    -> stop reading command line options, storing the rest in the global `arg' variable
 ```
 
 

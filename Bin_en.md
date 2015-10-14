@@ -75,6 +75,11 @@ __Important:__
 Example: `hell build debug=1`, `hell install prefix=/usr/local`
 
 
+COMMAND LINE OPTIONS
+--------------------
+In Lua, command line options are available at the global variable `arg`. When parsing command line options, _hell_ pops the given options at `arg`, until it finds the `--` option. When that happens, _hell_ stops reading options, and everything that rests will be in the `arg` global variable, ready to be normally used.
+
+
 SCRIPTS
 -------
 By default, _hell_ looks for _hell_ script files: 'hellfire' and 'hellbuild', in this order.

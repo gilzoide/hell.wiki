@@ -73,9 +73,14 @@ Ao chamar o comando `hell`, pode-se especificar definições de variáveis. A si
 
 __Importante:__
 - valores definidos assim serão strings, mesmo "1", ou "true"
-- tais variáveis são variáveis de [ambiente](http://www.lua.org/manual/5.2/pt/manual.html#2.2), ou seja, tais valores modificados dentro de scripts recursivos chamados usando a flag _scope_ são perdidos na volta
+- tais variáveis são [variáveis de ambiente](http://www.lua.org/manual/5.2/pt/manual.html#2.2), ou seja, tais valores modificados dentro de scripts recursivos chamados usando a flag _scope_ são perdidos na volta
 
 Exemplo: `hell build debug=1`, `hell install prefix=/usr/local`
+
+
+OPÇÕES DE LINHA DE COMANDO
+--------------------------
+No Lua, opções de linha de comando estão disponíveis na variável global `arg`. Ao ler opções de linha de comando, _hell_ exclui as opções dadas de `arg`, até que encontre a opção `--`. Quando isso acontece, _hell_ para de ler as opções, e tudo o que sobrar estará na variável global `arg`, pronto para ser usada normalmente.
 
 
 SCRIPTS

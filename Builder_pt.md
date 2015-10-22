@@ -7,7 +7,7 @@ _Builders_ são regras para construir os mais diversos tipos de arquivos de entr
 
 CRIANDO BUILDERS
 ----------------
-Para criar um _Builder_ funcional, aceito por [_build_](Hell-scripts_pt#a-funÇÃo-build), basta usar a função __Builder__, que aceita uma _table_ como argumento, com os campos a serem copiados.
+Para criar um _Builder_ funcional, aceito por _build_, basta usar a função __Builder__, que aceita uma _table_ como argumento, com os campos a serem copiados.
 
 ```lua
 copy = Builder {}
@@ -18,7 +18,7 @@ COMANDO
 -------
 Todo _Builder_ deve conter um comando a ser executado. Tendo isso em mente, o campo `builder.cmd` deve conter uma _string_, correspondente a seu comando. Comandos vazios `''` não são executados (é assim que _hell_ faz para executar _exclusiveTargets_ somente quando sua _target_ é chamada).
 
-Como uma regra de construção, _Builders_ possuem em seus comandos variáveis a serem substituídas. Variáveis são identificadas por `$`. Ao chamar a função [_build_](Hell-scripts_pt#a-funÇÃo-build), _hell_ executa a substituição de variáveis no comando por campos do _Builder_. Por exemplo:
+Como uma regra de construção, _Builders_ possuem em seus comandos variáveis a serem substituídas. Variáveis são identificadas por `$`. Ao chamar a função _build_, _hell_ executa a substituição de variáveis no comando por campos do _Builder_. Por exemplo:
 
 ```lua
 -- comando `cp` recebe um `input' e `output'

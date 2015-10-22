@@ -52,7 +52,7 @@ copy {
 
 CAMPOS
 ------
-O _hell_, ao executar uma chamada _build_, internamente extende o _Builder_ com os campos fornecidos na table (gentilmente chamada, nessa explicação, de _T_) passada como argumento para a função. As regras seguidas são as definidas [aqui](Builder_pt#extendendo-builders).
+O _hell_, ao executar uma chamada _build_, internamente extende o _Builder_ com os campos fornecidos na table passada como argumento para a função. As regras seguidas são as definidas [aqui](Builder_pt#extendendo-builders).
 
 
 USANDO VARIÁVEIS DA LINHA DE COMANDO

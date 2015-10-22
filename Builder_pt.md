@@ -37,7 +37,7 @@ build {
 
 EXTENDENDO BUILDERS
 -------------------
-_Builders_ podem ser extendidos usando o método `extend`. As regras seguidas são as seguintes:
+_Builders_ podem ser extendidos usando o método `extend`. Assim, campos do _Builder_ são extendidos com campos da _table_ passada como argumento (gentilmente chamada, nessa explicação, de _T_). As regras seguidas são as seguintes:
 
 - Se _Builder_ tem um campo e _T_ não, o campo original é mantido
 - Se _T_ tem um campo e _Builder_ não, o novo campo é adicionado

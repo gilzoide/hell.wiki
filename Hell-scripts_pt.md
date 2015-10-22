@@ -52,17 +52,7 @@ copy {
 
 CAMPOS
 ------
-O _hell_, ao executar uma chamada _build_, internamente extende o _Builder_ com os campos fornecidos na table (gentilmente chamada, nessa explicação, de _T_) passada como argumento para a função. As regras seguidas são as seguintes:
-
-- Se _Builder_ tem um campo e _T_ não, o campo original é mantido
-- Se _T_ tem um campo e _Builder_ não, o novo campo é adicionado
-- Se ambos _Builder_ e _T_ têm um campo de mesmo nome e ambos são de tipos diferentes, o novo campo substitui o original
-- Se ambos _Builder_ e _T_ têm um campo de mesmo nome, ambos são do tipo _string_
-    + e o campo de _T_ começa com o caractere '!', o novo campo substitui o original (perdendo o '!')
-    + e o campo de _T_ começa com o caractere '&', o novo campo é concatenado ao original (perdendo o '&'), separados por um espaço em branco
-    + e o campo de _T_ não começa com os caracteres '!' nem '&', o novo campo substitui o original
-
-Note que o único jeito de substituir uma _string_ por outra começada com '&' é começá-la com '!&'.
+O _hell_, ao executar uma chamada _build_, internamente extende o _Builder_ com os campos fornecidos na table (gentilmente chamada, nessa explicação, de _T_) passada como argumento para a função. As regras seguidas são as definidas [aqui](Builder_pt#extendendo-builders).
 
 
 USANDO VARIÁVEIS DA LINHA DE COMANDO

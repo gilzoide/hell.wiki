@@ -18,7 +18,7 @@ COMANDO
 -------
 Todo _Builder_ deve conter um comando a ser executado. Tendo isso em mente, o campo `builder.cmd` deve conter uma _string_, correspondente a seu comando. Comandos vazios `''` não são executados (é assim que _hell_ faz para executar _exclusiveTargets_ somente quando sua _target_ é chamada).
 
-Como uma regra de construção, _Builders_ possuem em seus comandos variáveis a serem substituídas. Variáveis são identificadas por `$`. Ao chamar a função _build_, _hell_ executa a substituição de variáveis no comando por campos do _Builder_. Por exemplo:
+Sendo uma regra de construção, _Builders_ possuem em seus comandos variáveis a serem substituídas. Variáveis são identificadas por `$`. Ao chamar a função _build_, _hell_ executa a substituição de variáveis no comando por campos do _Builder_. Por exemplo:
 
 ```lua
 -- comando `cp` recebe um `input' e `output'
@@ -33,6 +33,26 @@ build {
 }
 -- comando chamado será: "cp arquivo saida"
 ```
+
+Se um campo a ser substituído for uma _table_, seus valores são concatenados por espaços:
+
+```lua
+-- comando `cp` recebe um `input' e `output'
+copy = Builder {
+    cmd = 'cp $input $output'
+}
+-- ao chamar `build`, hell substitui '$input' por 'arquivo' e '$output' por 'saida'
+build {
+    input = {'arquivo1', 'arquivo2'},
+    output = 'pastaDestino',
+    builder = copy
+}
+-- comando chamado será: "cp arquivo1 arquivo2 pastaDestino"
+```
+
+
+PREPARAÇÃO DE CAMPOS
+--------------------
 
 
 EXTENDENDO BUILDERS

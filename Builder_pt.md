@@ -53,6 +53,9 @@ build {
 
 PREPARAÇÃO DE CAMPOS
 --------------------
+Muitas das vezes, campos devem ser preparados antes de poderem ser substituídos no comando. Pensando nisso, _hell_ permite que _Builders_ tenham funções de preparação por campo, que são chamadas dentro da função _build_ antes do comando ser substituído.
+
+Fuções de preparação são campos do _Builder_ e devem chamar `prepare_<ponha aqui o nome do seu campo>`. Elas recebem como argumento o valor do campo original, e o nome do arquivo de entrada (campo _input_). Lembre-se que se o campo não existir, o valor do argumento será _nil_.
 
 
 EXTENDENDO BUILDERS
@@ -68,6 +71,10 @@ _Builders_ podem ser extendidos usando o método `extend`. Assim, campos do _Bui
     + e o campo de _T_ não começa com os caracteres '!' nem '&', o novo campo substitui o original
 
 Note que o único jeito de substituir uma _string_ por outra começada com '&' é começá-la com '!&'.
+
+
+AJUDA
+-----
 
 
 ---------------------

@@ -72,12 +72,12 @@ build {
 }
 ```
 
-Como o campo _input_ é usado como argumento das funções de preparação, sua preparação é executada antes de todas as outras. Além disso, para possibilitar [_pipeBuilds_](Builder_pt), a função `prepare_input` recebe como argumentos o campo _input_ e o próprio _Builder_.
+Como o campo _input_ é usado como argumento das funções de preparação, sua preparação é executada antes de todas as outras. Além disso, para possibilitar [_pipeBuilds_](Builder_pt#pipe-builds), a função `prepare_input` recebe como argumentos o campo _input_ e o próprio _Builder_.
 
 
 PIPE BUILDS
 -----------
-
+Algumas construções podem depender de outras intermediárias, que não adiantam existir por si só. Para isso, pode se fazer um _pipe_, de modo que uma _Build_ seja executada antes de outra, produzindo a saída intermediária necessária. Isso é útil, por exemplo, para compilarmos programas em C usando arquivos objeto, que são _pipeBuilds_ da construção de um executável.
 
 
 EXTENDENDO BUILDERS

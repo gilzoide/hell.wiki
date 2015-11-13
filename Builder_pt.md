@@ -57,6 +57,28 @@ Muitas das vezes, campos devem ser preparados antes de poderem ser substituídos
 
 Fuções de preparação são campos do _Builder_ e devem chamar `prepare_<ponha aqui o nome do seu campo>`. Elas recebem como argumento o valor do campo original, e o nome do arquivo de entrada (campo _input_). Lembre-se que se o campo não existir, o valor do argumento será _nil_.
 
+```lua
+-- se não especificar o nome da saída, é usado o nome da entrada
+copy = Builder {
+    cmd = 'cp $input $output',
+    prepare_output = function (output, input)
+        return output or 'copia_de_' .. input
+    end
+}
+-- comando chamado será: "cp arquivo.txt copia_de_arquivo.txt"
+build {
+    input = 'arquivo.txt',
+    builder = copy
+}
+```
+
+Como o campo _input_ é usado como argumento das funções de preparação, sua preparação é executada antes de todas as outras. Além disso, para possibilitar [_pipeBuilds_](Builder_pt), a função `prepare_input` recebe como argumentos o campo _input_ e o próprio _Builder_.
+
+
+PIPE BUILDS
+-----------
+
+
 
 EXTENDENDO BUILDERS
 -------------------
@@ -71,6 +93,8 @@ _Builders_ podem ser extendidos usando o método `extend`. Assim, campos do _Bui
     + e o campo de _T_ não começa com os caracteres '!' nem '&', o novo campo substitui o original
 
 Note que o único jeito de substituir uma _string_ por outra começada com '&' é começá-la com '!&'.
+
+Ao atribuir um novo _Builder_ a um campo de um _Builder_, o novo _Builder_ é extendido do original. Isso é feito como modo de modularização, quando há _Builders_ parecidos.
 
 
 AJUDA

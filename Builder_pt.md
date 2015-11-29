@@ -117,7 +117,7 @@ hell: reading build script(s)
 hell: all set, let's see what we got
 
 hell: !!! help:
-"myCopy" Builder
+"copy" Builder
 Copia um arquivo 'input' para 'output'
 Caso 'output' não seja especificado, usa "'copia_de_' + input" como saída
 cmd: cp $input $output

@@ -99,6 +99,32 @@ Ao atribuir um novo _Builder_ a um campo de um _Builder_, o novo _Builder_ é ex
 
 AJUDA
 -----
+Todos nós precisamos de ajuda às vezes, principalmente quando estamos programando (escrever _scripts_ de construção também é programar =D). Pensando nisso, _hell_ oferece ajuda para _Builders_. Você como um bom programador, se preocupa com o usuário, querendo sempre ajudá-lo, então basta escrever uma _string_ no campo `help` do seu _Builder_, e voilà! Ao chamar `hell -hb nomeDoSeuBuilder`, _hell_ escreverá as informações dadas (se houver), e por fim a _string_ de comando `builder.cmd`, bem útil na maioria dos casos.
+
+```lua
+copy = Builder {
+    cmd = 'cp $input $output',
+    help = [[
+Copia um arquivo 'input' para 'output'
+Caso 'output' não seja especificado, usa "'copia_de_' + input" como saída]],
+    prepare_output = function (output, input)
+        return output or 'copia_de_' .. input
+    end
+}
+--[[ Ao chamar `hell -hb copy`, a saída será:
+
+hell: reading build script(s)
+hell: all set, let's see what we got
+
+hell: !!! help:
+"myCopy" Builder
+Copia um arquivo 'input' para 'output'
+Caso 'output' não seja especificado, usa "'copia_de_' + input" como saída
+cmd: cp $input $output
+
+Use `hell -H` for more help.
+--]]
+```
 
 
 ---------------------

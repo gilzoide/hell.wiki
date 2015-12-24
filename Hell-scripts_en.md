@@ -52,17 +52,7 @@ copy {
 
 FIELDS
 ------
-_Hell_, when executing a _build_ call, internally extends the _Builder_ with the fields from the table (gently called, in this explanation, _T_) passed as argument to the function. The rules are simple:
-
-- If _Builder_ has a field that _T_ doesn't, the original field is kept
-- If _T_ has a field that _Builder_ doesn't, the new field is added
-- If both _Builder_ and _T_ have a field with the same name, and both are from different types, the new field overrides the original
-- If both _Builder_ and _T_ have a field with the same name, and both are of the type _string_
-    + and the new field starts with the '!' char, the new field overrides the original (loosing the '!')
-    + and the new field starts with the '&' char, the new field is contatenated to the original (loosing the '&'), separated with a whitespace
-    + and the new field doesn't start with either '!' or '&', the new field overrides the original
-
-Note that the only way to override a _string_ with another one starting with a '&' is to start it with a '!&'.
+_Hell_, when executing a _build_ call, internally extends the _Builders_ with the fields on the table passed as argument. The rules followed are the ones defined [here](Builder_en#extendind-builders).
 
 
 USING COMMAND LINE VARIABLES

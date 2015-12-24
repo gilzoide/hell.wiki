@@ -2,7 +2,7 @@ Making new _Builders_
 
 WHAT ARE THEY
 -------------
-_Builders_ are rules for building a wide variety of input file types. Half of why _hell_ was created is the use of _Builders_ directly in the [_build_](Hell-scripts_en#the-build-function). For it to work nicely, _Builders_ are simple and dynamic, making them flexible and easily extendable.
+_Builders_ are rules for building a wide variety of input file types. Half of why _hell_ was created is the use of _Builders_ directly in the [_build_](Hell-scripts_en#the-build-function) function. For it to work nicely, _Builders_ are simple and dynamic, making them flexible and easily extendable.
 
 
 MAKING BUILDERS
@@ -54,7 +54,7 @@ FIELD PREPARATION
 -----------------
 Most of the time, fields have some preparation before they can be substituted in the command. Thinking on that, _hell_ allows _Builders_ to have prepare functions for each field, which are called by the _build_ function before command substitution.
 
-Prepare functions are _Builder_ fields and must be called `prepare_<put here your field name>`. They receive as argument the original field value, and the input name (_input_ field). Remember, if the field doesn't exist, the argument value will be _nil_.
+Prepare functions are _Builder_ fields and must be called `prepare_<put here your field name>`. They receive as argument the original field value, and the input name (_input_ field). Remember, if the field doesn't exist, the argument value will be `nil`.
 
 ```lua
 -- if one doesn't give output name, the input name is used
@@ -81,10 +81,6 @@ Some builds might depend on some intermediary ones, which doesn't exist by thems
 
 EXTENDIND BUILDERS
 ------------------
-_Builders_ 
-
-EXTENDENDO BUILDERS
--------------------
 _Builders_ may be extended using the `extend` method. Thus, the _Builder_ fields are extended with the fields from the table passed as argument (gently called, in this explanation, _T_). The rules are the following:
 
 - If _Builder_ has a field that _T_ doesn't, the original field is kept

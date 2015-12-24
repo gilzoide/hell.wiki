@@ -55,7 +55,7 @@ PREPARAÇÃO DE CAMPOS
 --------------------
 Muitas das vezes, campos devem ser preparados antes de poderem ser substituídos no comando. Pensando nisso, _hell_ permite que _Builders_ tenham funções de preparação por campo, que são chamadas dentro da função _build_ antes do comando ser substituído.
 
-Fuções de preparação são campos do _Builder_ e devem chamar `prepare_<ponha aqui o nome do seu campo>`. Elas recebem como argumento o valor do campo original, e o nome do arquivo de entrada (campo _input_). Lembre-se que se o campo não existir, o valor do argumento será _nil_.
+Fuções de preparação são campos do _Builder_ e devem chamar `prepare_<ponha aqui o nome do seu campo>`. Elas recebem como argumento o valor do campo original, e o nome do arquivo de entrada (campo _input_). Lembre-se que se o campo não existir, o valor do argumento será `nil`.
 
 ```lua
 -- se não especificar o nome da saída, é usado o nome da entrada

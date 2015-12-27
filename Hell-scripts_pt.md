@@ -77,7 +77,7 @@ Existe uma table do Lua especial definida, a table __hell__. Ela contém os segu
     + __obj_ext:__ extensão de arquivos objeto
     + __shared_ext:__ extensão de bibliotecas compartilhadas
     + __dir_sep:__ caractere separador de diretório
-- __utils:__ table com várias funções que podem ser úteis. Ver [hellutils](Hellutils_pt).
+- __utils:__ table com várias funções que podem ser úteis. Ver [utils](Utils_pt).
 
 
 CAMPOS PADRÃO

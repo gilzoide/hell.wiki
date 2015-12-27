@@ -12,5 +12,6 @@ Guias em Português Brasileiro:
 - [O comando hell](Bin_pt)
 - [Escrevendo scripts hell](Hell scripts_pt)
 - [Construindo Builders](Builder_pt)
+- [Utilidades](Utils_pt)
 - [Design do hell](Design_pt)
 - [FAQ](FAQ_pt)

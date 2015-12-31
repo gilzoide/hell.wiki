@@ -2,7 +2,7 @@ _Hell_'s utility belt
 
 HOW TO ACCESS
 -------------
-Every utility function provided by _hell_ are in the __utils.lua__ source file, well documented (maybe even more updated then this wiki page). They are available in the `utils` global _table_, also available in `hell.utils`.
+Every utility function provided by _hell_ are in the __utils.lua__ source file, well documented (maybe even more updated than this wiki page). They are available in the `utils` global _table_, also available in `hell.utils`.
 
 Help yourself and use them, create new ones, and complain if necessary ;-)
 

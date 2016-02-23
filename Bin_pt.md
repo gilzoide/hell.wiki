@@ -29,6 +29,8 @@ OPÇÕES
 
 -n|--no-exec            -> não executa os comandos especificados, só os mostra
 
+-F|--force              -> força que todas as builds sejam executadas
+
 -t|--timer              -> mostra tempo de execução da build
 
 -d|--dependency-tree    -> mostra árvore de dependências pra target especificada (ainda não implementado)

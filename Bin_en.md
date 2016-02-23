@@ -37,7 +37,7 @@ OPTIONS
 
 -c|--clean-outdir     -> when called as `hell clean`, remove hell.outdir directly, instead of each output
 
--g, --debug           -> print entire stack traceback on failed asserts
+-g|--debug           -> print entire stack traceback on failed asserts
 
 -C|--ignore-cyclic-dependencies	-> Ignores cyclic dependencies, signing the following contract:
 "I am aware that my build may have cyclic dependencies, and declare hell's developer innocent if my PC burns"

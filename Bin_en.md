@@ -29,6 +29,8 @@ OPTIONS
 
 -n|--no-exec          -> don't execute commands, just print them
 
+-F|--force            -> force all builds to be run
+
 -t|--timer            -> show builds/installs' process time
 
 -d|--dependency-tree  -> show target's dependency tree (not implemented yet)
